@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <title>TaskChain | Organiza tus tareas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✓</span><span>Task<span>Chain</span></span></a>
+    <span class="network"><i></i> Vista de demostración</span>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">TU ESPACIO DE ORGANIZACIÓN</p>
+        <h1>Hola, ¡vamos a organizar tu día!</h1>
+        <p class="subtitle">Anota lo que tienes pendiente y avanza paso a paso.</p>
+      </div>
+      <div class="date-card"><span id="today"></span><strong id="date"></strong></div>
+    </section>
+
+    <section class="stats" aria-label="Resumen de tareas">
+      <article class="stat"><span class="stat-icon blue">▤</span><div><p>Total de tareas</p><strong id="total">0</strong></div></article>
+      <article class="stat"><span class="stat-icon green">✓</span><div><p>Completadas</p><strong id="done">0</strong></div></article>
+      <article class="stat"><span class="stat-icon orange">◷</span><div><p>Pendientes</p><strong id="pending">0</strong></div></article>
+    </section>
+
+    <section class="workspace">
+      <div class="panel create-panel">
+        <div class="panel-heading"><div><p class="eyebrow">NUEVA ACTIVIDAD</p><h2>Agregar una tarea</h2></div><span class="plus">＋</span></div>
+        <form id="task-form">
+          <label for="task-title">¿Qué necesitas hacer?</label>
+          <input id="task-title" maxlength="100" placeholder="Ej. Terminar mi proyecto de clase" required>
+          <label for="task-detail">Descripción <span>(opcional)</span></label>
+          <textarea id="task-detail" rows="3" placeholder="Agrega un detalle para recordar..."></textarea>
+          <div class="form-row">
+            <div><label for="task-priority">Prioridad</label>
+              <select id="task-priority"><option value="Normal">Normal</option><option value="Alta">Alta</option><option value="Baja">Baja</option></select>
+            </div>
+            <div><label for="task-date">Fecha límite</label><input id="task-date" type="date"></div>
+          </div>
+          <button class="primary" type="submit">＋ Crear tarea</button>
+          <p class="helper">Tus tareas de esta demostración se guardan en este navegador.</p>
+        </form>
+      </div>
+
+      <div class="panel list-panel">
+        <div class="list-heading"><div><p class="eyebrow">TU LISTA</p><h2>Mis tareas</h2></div>
+          <span class="count" id="list-count">0 tareas</span>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar tareas">
+          <button class="filter active" data-filter="all">Todas</button>
+          <button class="filter" data-filter="pending">Pendientes</button>
+          <button class="filter" data-filter="done">Completadas</button>
+        </div>
+        <div id="task-list" class="task-list">
+          <div class="empty"><span>✦</span><h3>Aún no tienes tareas</h3><p>Agrega tu primera actividad para comenzar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info">
+      <span class="info-icon">ⓘ</span>
+      <div><strong>¿Qué tiene que ver con Solana?</strong>
+        <p>Esta pantalla es una demostración sencilla de la idea. El programa de Solana incluido en este proyecto permite crear tareas y marcarlas como completadas en Devnet. La pantalla todavía no está conectada al contrato; esa conexión se realiza después de compilar y desplegar el programa.</p>
+      </div>
+    </section>
+    <footer>TaskChain · Proyecto educativo · Solana Devnet</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
